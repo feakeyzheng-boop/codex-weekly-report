@@ -1,0 +1,38 @@
+name: Verify skill packages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: macos-latest
+            package: macos
+          - system: windows-latest
+            package: windows
+    runs-on: ${{ matrix.system }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: python packaging/build.py .build/dist
+      - run: python tests/check_packages.py .build/dist .build/installed
+      - run: npm install --no-save --no-package-lock playwright@1.65.2
+      - run: npx playwright install chromium
+      - run: node tests/verify.mjs .build/installed/${{ matrix.package }}/weekly-report
+      - if: matrix.package == 'macos'
+        run: python tests/verify_calendar.py .build/installed/macos/weekly-report/scripts

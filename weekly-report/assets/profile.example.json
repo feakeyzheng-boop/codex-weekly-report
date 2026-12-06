@@ -1,0 +1,18 @@
+{
+  "weekStartsOn": 0,
+  "timeZone": "Asia/Shanghai",
+  "calendarNames": ["示例工作日历"],
+  "writingNotes": ["用编号短句，按采购、服务支持等工作条线归纳。"],
+  "recurringMeetings": ["示例团队例会，每周三 10:00–10:30。"],
+  "oa": {
+    "url": "https://oa.example.invalid/weekly-report",
+    "fieldSelector": "textarea[data-report-field]",
+    "layout": {
+      "plan": 0,
+      "morning": [1, 4, 7, 10, 13, 16, 19],
+      "afternoon": [2, 5, 8, 11, 14, 17, 20],
+      "evening": [3, 6, 9, 12, 15, 18, 21],
+      "review": 22
+    }
+  }
+}

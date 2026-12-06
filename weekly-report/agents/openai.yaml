@@ -1,0 +1,4 @@
+interface:
+  display_name: "中文周报助手"
+  short_description: "根据企微总结及日程生成中文周报，并按授权回填与核验 OA"
+  default_prompt: "用 $weekly-report 根据我粘贴的企微总结和日程写本周周报。"
