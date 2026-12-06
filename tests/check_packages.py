@@ -26,4 +26,4 @@ with (
     for name, archive in (("macos", macos), ("windows", windows)):
         assert archive.testzip() is None
         archive.extractall(installation / name)
-print("两套 ZIP 可解包，共用文件逐字节一致。")
+print("Both ZIP packages extracted successfully. Shared files match byte for byte.")
